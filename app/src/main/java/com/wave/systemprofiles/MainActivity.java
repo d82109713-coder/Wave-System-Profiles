@@ -6,6 +6,7 @@ import android.content.*;
 import android.content.pm.*;
 import android.graphics.Color;
 import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
 import android.view.*;
 import android.widget.*;
 import org.json.*;
@@ -89,6 +90,7 @@ public class MainActivity extends Activity {
         if(in!=null){in.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);startActivity(in);}
         else new AlertDialog.Builder(this).setMessage("Esse aplicativo não está instalado ou não pode ser iniciado.").setPositiveButton("OK",null).show();
     }
+    void editProfile(int i){ rename(i); }
     void rename(int i){
         EditText input=new EditText(this);input.setText(profiles.get(i).name);
         new AlertDialog.Builder(this).setTitle("Renomear perfil").setView(input).setNegativeButton("Cancelar",null).setPositiveButton("Salvar",(d,w)->{
